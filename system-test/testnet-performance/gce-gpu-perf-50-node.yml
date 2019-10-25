@@ -1,6 +1,6 @@
 steps:
   - command: "system-test/testnet-performance/testnet-automation.sh"
-    label: "GCE performance testnets GPU ENABLED"
+    label: "GCE - GPU Enabled 50 Nodes"
     env:
       UPLOAD_RESULTS_TO_SLACK: "true"
       CLOUD_PROVIDER: "gce"
