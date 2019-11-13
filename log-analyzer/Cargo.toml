@@ -1,7 +1,7 @@
 [package]
 authors = ["Solana Maintainers <maintainers@solana.com>"]
 edition = "2018"
-name = "solana-network-tool"
+name = "solana-log-analyzer"
 description = "The solana cluster network analysis tool"
 version = "0.1.0"
 repository = "https://github.com/solana-labs/solana"
