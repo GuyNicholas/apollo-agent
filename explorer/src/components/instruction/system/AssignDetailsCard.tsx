@@ -25,7 +25,7 @@ export function AssignDetailsCard(props: {
     return <UnknownDetailsCard {...props} />;
   }
 
-  const from = params.fromPubkey.toBase58();
+  const accountKey = params.accountPubkey.toBase58();
 
   return (
     <InstructionCard
@@ -44,10 +44,10 @@ export function AssignDetailsCard(props: {
       </tr>
 
       <tr>
-        <td>From Address</td>
+        <td>Account Address</td>
         <td className="text-right">
-          <Copyable text={from}>
-            <code>{from}</code>
+          <Copyable text={accountKey}>
+            <code>{accountKey}</code>
           </Copyable>
         </td>
       </tr>
