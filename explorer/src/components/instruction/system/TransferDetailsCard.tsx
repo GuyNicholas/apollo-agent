@@ -28,7 +28,6 @@ export function TransferDetailsCard(props: {
 
   const from = transfer.fromPubkey.toBase58();
   const to = transfer.toPubkey.toBase58();
-  const [fromMeta, toMeta] = ix.keys;
   return (
     <InstructionCard ix={ix} index={index} result={result} title="Transfer">
       <tr>
@@ -41,15 +40,7 @@ export function TransferDetailsCard(props: {
       </tr>
 
       <tr>
-        <td>
-          <div className="mr-2 d-md-inline">From Address</div>
-          {!fromMeta.isWritable && (
-            <span className="badge badge-soft-dark mr-1">Readonly</span>
-          )}
-          {fromMeta.isSigner && (
-            <span className="badge badge-soft-dark mr-1">Signer</span>
-          )}
-        </td>
+        <td>From Address</td>
         <td className="text-right">
           <Copyable text={from}>
             <code>{from}</code>
@@ -58,15 +49,7 @@ export function TransferDetailsCard(props: {
       </tr>
 
       <tr>
-        <td>
-          <div className="mr-2 d-md-inline">To Address</div>
-          {!toMeta.isWritable && (
-            <span className="badge badge-soft-dark mr-1">Readonly</span>
-          )}
-          {toMeta.isSigner && (
-            <span className="badge badge-soft-dark mr-1">Signer</span>
-          )}
-        </td>
+        <td>To Address</td>
         <td className="text-right">
           <Copyable text={to}>
             <code>{to}</code>
