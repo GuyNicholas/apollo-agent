@@ -9,7 +9,7 @@ import { lamportsToSolString } from "utils";
 import { displayAddress } from "utils/tx";
 import { InstructionCard } from "./InstructionCard";
 import Copyable from "components/Copyable";
-import { RawDetailsCard } from "./RawDetailsCard";
+import { UnknownDetailsCard } from "./UnknownDetailsCard";
 
 export function CreateDetailsCard(props: {
   ix: TransactionInstruction;
@@ -18,20 +18,25 @@ export function CreateDetailsCard(props: {
 }) {
   const { ix, index, result } = props;
 
-  let create;
+  let params;
   try {
-    create = SystemInstruction.decodeCreateAccount(ix);
+    params = SystemInstruction.decodeCreateAccount(ix);
   } catch (err) {
     console.error(err);
-    return <RawDetailsCard {...props} />;
+    return <UnknownDetailsCard {...props} />;
   }
 
-  const from = create.fromPubkey.toBase58();
-  const newKey = create.newAccountPubkey.toBase58();
+  const from = params.fromPubkey.toBase58();
+  const newKey = params.newAccountPubkey.toBase58();
   const [fromMeta, newMeta] = ix.keys;
 
   return (
-    <InstructionCard index={index} result={result} title="Create Account">
+    <InstructionCard
+      ix={ix}
+      index={index}
+      result={result}
+      title="Create Account"
+    >
       <tr>
         <td>Program</td>
         <td className="text-right">
@@ -77,19 +82,19 @@ export function CreateDetailsCard(props: {
 
       <tr>
         <td>Transfer Amount (SOL)</td>
-        <td className="text-right">{lamportsToSolString(create.lamports)}</td>
+        <td className="text-right">{lamportsToSolString(params.lamports)}</td>
       </tr>
 
       <tr>
         <td>Allocated Space (Bytes)</td>
-        <td className="text-right">{create.space}</td>
+        <td className="text-right">{params.space}</td>
       </tr>
 
       <tr>
         <td>Assigned Owner</td>
         <td className="text-right">
-          <Copyable text={create.programId.toBase58()}>
-            <code>{displayAddress(create.programId)}</code>
+          <Copyable text={params.programId.toBase58()}>
+            <code>{displayAddress(params.programId)}</code>
           </Copyable>
         </td>
       </tr>

@@ -9,7 +9,7 @@ import { lamportsToSolString } from "utils";
 import { displayAddress } from "utils/tx";
 import { InstructionCard } from "./InstructionCard";
 import Copyable from "components/Copyable";
-import { RawDetailsCard } from "./RawDetailsCard";
+import { UnknownDetailsCard } from "./UnknownDetailsCard";
 
 export function TransferDetailsCard(props: {
   ix: TransactionInstruction;
@@ -23,14 +23,14 @@ export function TransferDetailsCard(props: {
     transfer = SystemInstruction.decodeTransfer(ix);
   } catch (err) {
     console.error(err);
-    return <RawDetailsCard {...props} />;
+    return <UnknownDetailsCard {...props} />;
   }
 
   const from = transfer.fromPubkey.toBase58();
   const to = transfer.toPubkey.toBase58();
   const [fromMeta, toMeta] = ix.keys;
   return (
-    <InstructionCard index={index} result={result} title="Transfer">
+    <InstructionCard ix={ix} index={index} result={result} title="Transfer">
       <tr>
         <td>Program</td>
         <td className="text-right">
