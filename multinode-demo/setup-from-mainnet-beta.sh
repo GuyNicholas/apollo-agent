@@ -15,13 +15,13 @@ mkdir -p "$SOLANA_CONFIG_DIR"/latest-mainnet-beta-snapshot
   wget --trust-server-names http://api.mainnet-beta.solana.com/snapshot.tar.bz2
 )
 
-snapshot=$(ls "$SOLANA_CONFIG_DIR"/latest-mainnet-beta-snapshot/snapshot-[0-9]*-*.tar.bz2)
+snapshot=$(ls "$SOLANA_CONFIG_DIR"/latest-mainnet-beta-snapshot/snapshot-[0-9]*-*.tar.zst)
 if [[ -z $snapshot ]]; then
   echo Error: Unable to find latest snapshot
   exit 1
 fi
 
-if [[ ! $snapshot =~ snapshot-([0-9]*)-.*.tar.bz2 ]]; then
+if [[ ! $snapshot =~ snapshot-([0-9]*)-.*.tar.zst ]]; then
   echo Error: Unable to determine snapshot slot for "$snapshot"
   exit 1
 fi
