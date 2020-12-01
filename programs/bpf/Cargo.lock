@@ -1917,6 +1917,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "solana-bpf-rust-caller-access"
+version = "1.5.0"
+dependencies = [
+ "solana-program",
+]
+
+[[package]]
 name = "solana-bpf-rust-custom-heap"
 version = "1.5.0"
 dependencies = [
