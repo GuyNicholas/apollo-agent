@@ -13,6 +13,7 @@ edition = "2018"
 core_affinity = "0.5.10"
 crossbeam-channel = "0.5"
 log = "0.4.14"
+solana-entry = { path = "../entry", version = "=1.8.0" }
 solana-ledger = { path = "../ledger", version = "=1.8.0" }
 solana-measure = { path = "../measure", version = "=1.8.0" }
 solana-metrics = { path = "../metrics", version = "=1.8.0" }
