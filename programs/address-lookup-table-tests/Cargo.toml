@@ -1,5 +1,5 @@
 # This package only exists to avoid circular dependencies during cargo publish:
-# solana-runtime -> solana-address-program-runtime -> solana-program-test -> solana-runtime
+# solana-runtime -> solana-address-program -> solana-program-test -> solana-runtime
 
 [package]
 name = "solana-address-lookup-table-program-tests"
